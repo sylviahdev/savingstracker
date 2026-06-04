@@ -1,0 +1,116 @@
+/* ============================================================
+   Design tokens + reset. A minimal, modern fintech system:
+   one indigo brand ramp, a green "account B"/growth accent,
+   neutral surfaces, full light + dark support.
+   ============================================================ */
+:root {
+  /* brand */
+  --brand: #6366f1;
+  --brand-600: #4f46e5;
+  --brand-700: #4338ca;
+  --brand-soft: rgba(99, 102, 241, 0.12);
+  --accent: #22c55e;
+  --accent-soft: rgba(34, 197, 94, 0.14);
+  --danger: #ef4444;
+
+  /* surfaces (light) */
+  --bg: #f4f5fb;
+  --bg-grad-1: #eef0fc;
+  --bg-grad-2: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f8f9fd;
+  --border: #e8eaf2;
+  --grid: #eceef6;
+
+  /* text */
+  --text: #1a1c2e;
+  --text-muted: #6b7090;
+  --text-faint: #9aa0bd;
+  --on-brand: #ffffff;
+
+  /* effects */
+  --radius: 20px;
+  --radius-sm: 14px;
+  --shadow-sm: 0 1px 2px rgba(20, 23, 60, 0.05);
+  --shadow: 0 8px 24px -12px rgba(34, 39, 95, 0.22);
+  --shadow-lg: 0 20px 48px -16px rgba(34, 39, 95, 0.32);
+  --ring: 0 0 0 3px var(--brand-soft);
+
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --maxw: 480px;
+
+  color-scheme: light dark;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0d14;
+    --bg-grad-1: #12132099;
+    --bg-grad-2: #0c0d14;
+    --surface: #16171f;
+    --surface-2: #1c1d27;
+    --border: #262836;
+    --grid: #222433;
+
+    --text: #f2f3f8;
+    --text-muted: #9aa0bd;
+    --text-faint: #6b7090;
+
+    --brand-soft: rgba(129, 140, 248, 0.16);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 20px 48px -16px rgba(0, 0, 0, 0.7);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(120% 60% at 50% 0%, var(--bg-grad-1) 0%, var(--bg-grad-2) 60%, var(--bg) 100%);
+  background-attachment: fixed;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input {
+  font-family: inherit;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+::selection {
+  background: var(--brand-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-main > * {
+    animation: rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
